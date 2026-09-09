@@ -20,10 +20,10 @@ This library provides a simple and elegant way to write CSS in FSCSS using camel
 
 ```fscss
 // Import the camelCase converter
-@import((camelCase) from camelCase))
+@import((camelCase) from camelCase)
 
 // Or import everything
-@import((*) from camelCase))
+@import((*) from camelCase)
 ```
 
 Legacy Import (fscss standard)
@@ -37,7 +37,7 @@ Usage
 Basic Example
 
 ```fscss
-@import((camelCase) from camelCase))
+@import((camelCase) from camelCase)
 
 body {
   backgroundColor: #f0f0f0;
@@ -62,7 +62,7 @@ body {
 Advanced Example with Modern CSS
 
 ```fscss
-@import((camelCase) from camelCase))
+@import((camelCase) from camelCase)
 
 .card {
   /* Layout */
