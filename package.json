@@ -31,8 +31,7 @@
     "camelcase",
     "kebab-case",
     "css-properties",
-    "utility",
-    "plugin"
+    "utility"
   ],
   "license": "MIT"
 }
