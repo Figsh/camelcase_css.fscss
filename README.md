@@ -4,11 +4,12 @@ A comprehensive FSCSS library that enables writing CSS properties in JavaScript-
 
 ## Overview
 
-This library provides a simple and elegant way to write CSS in FSCSS using camelCase property names, making your styles more consistent with JavaScript coding conventions. It includes support for over 500 CSS properties, covering everything from basic layout to modern CSS features.
+This library provides a simple and elegant way to write CSS in FSCSS using camelCase property names, making your styles more consistent with JavaScript coding conventions. It includes support for over 400 CSS properties and FSCSS 1.2.5 shorthands, covering everything from basic layout to modern CSS features.
 
 ## Features
 
-- **300+ CSS Properties** - Comprehensive coverage of CSS properties
+- **400+ CSS Properties** - Comprehensive coverage of CSS properties
+- **1.2.5 Shorthands** - camelCase names for FSCSS shorthands (`maxH`, `borderX`, `bgSize`, `roundedTl`...) that the compiler expands to plain CSS
 - **Automatic Conversion** - camelCase to kebab-case conversion
 - **Easy Integration** - Simple import and usage
 - **Modern CSS Support** - Includes Grid, Flexbox, Container Queries, and more
@@ -26,15 +27,15 @@ This library provides a simple and elegant way to write CSS in FSCSS using camel
 @import((*) from camelCase)
 ```
 
-Legacy Import (older fscss version)
+### Legacy Import (older FSCSS versions)
 
 ```fscss
 @import(exec(_init camelCase))
 ```
 
-Usage
+## Usage
 
-Basic Example
+### Basic Example
 
 ```fscss
 @import((camelCase) from camelCase)
@@ -59,7 +60,7 @@ body {
 }
 ```
 
-Advanced Example with Modern CSS
+### Advanced Example with Modern CSS
 
 ```css
 @import((camelCase) from camelCase)
@@ -96,6 +97,56 @@ Advanced Example with Modern CSS
 }
 ```
 
+## Shorthands (FSCSS 1.2.5+)
+
+camelCase also works for the 1.2.5 shorthands. This library only renames the camelCase name to its hyphenated shorthand (`maxH` to `max-h`), and FSCSS 1.2.5 expands it to plain CSS at compile time.
+
+```fscss
+@import((camelCase) from camelCase)
+
+.card {
+  stack: 12px;
+  paddingX: 16px;
+  paddingY: 14px;
+  rounded: 12px;
+  bg: #12121a;
+  borderX: 1px solid rgba(255,255,255,.08);
+  maxW: 360px;
+}
+```
+
+Compiles to:
+
+```css
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  border-radius: 12px;
+  background: #12121a;
+  border-left: 1px solid rgba(255,255,255,.08);
+  border-right: 1px solid rgba(255,255,255,.08);
+  max-width: 360px;
+}
+```
+
+| Group | camelCase names |
+| --- | --- |
+| Axis | `insetX` `insetY` `insetSafe` `marginX` `marginY` `paddingX` `paddingY` `gapX` `gapY` `scrollMx` `scrollMy` `scrollPx` `scrollPy` `safeX` `safeY` |
+| Size | `minW` `maxW` `minH` `maxH` `size` `minSize` `maxSize` |
+| Layout | `center` `stack` `hstack` `absCenter` `truncate` `cols` `rows` `autoFit` `glass` `ring` |
+| Place / origin / object | `placeX` `placeY` `originX` `originY` `objectX` `objectY` `objFit` `objPos` |
+| Border | `borderX` `borderY` `borderT` `borderB` `borderL` `borderR` |
+| Border width / style / color | `bwX` `bwY` `bwT` `bwB` `bwL` `bwR`, same pattern for `bs*` and `bc*` |
+| Radius | `roundedT` `roundedB` `roundedL` `roundedR` `roundedTl` `roundedTr` `roundedBr` `roundedBl` `radiusTop` `radiusBottom` `radiusLeft` `radiusRight` |
+| Background | `bgX` `bgY` `bgSizeX` `bgSizeY` `bgColor` `bgImage` `bgRepeat` `bgPos` `bgAttachment` `bgClip` `bgOrigin` `bgSize` |
+
+Single-word aliases (`m`, `p`, `px`, `fs`, `fw`, `bg`, `rounded`, `shadow`, etc.) are already valid shorthands, so they need no camelCase entry. Side-scoped blocks (`top| ... |`) and `ratio-fit()` are syntax, not properties, so they work as documented in the [shorthands docs](https://fscss.devtem.org/shorthands).
+
 ## Supported Properties
 
 **Layout & Display**
@@ -109,7 +160,7 @@ Advanced Example with Modern CSS
 * visibility
 * opacity
 
-Flexbox
+**Flexbox**
 
 * flexDirection
 * justifyContent
@@ -177,37 +228,45 @@ Flexbox
 
 **Effects**
 
-· transform
-· transformOrigin
-· transition
-· animation
-· filter
-· backdropFilter
-· mixBlendMode
+* transform
+* transformOrigin
+* transition
+* animation
+* filter
+* backdropFilter
+* mixBlendMode
 
-Modern CSS Features
+**Modern CSS Features**
 
-· container, containerName, containerType
-· contentVisibility
-· viewTransitionName
-· colorScheme
-· overscrollBehavior
-· scrollBehavior
-· scrollSnapType
-· touchAction
+* container, containerName, containerType
+* contentVisibility
+* viewTransitionName
+* colorScheme
+* overscrollBehavior
+* scrollBehavior
+* scrollSnapType
+* touchAction
 
-SVG & Graphics
+**SVG & Graphics**
 
-· fill
-· stroke
-· strokeWidth
-· clipPath
-· mask, maskImage
+* fill
+* stroke
+* strokeWidth
+* clipPath
+* mask, maskImage
 
-Complete Properties List
+**Shorthands (1.2.5+)**
+
+* Axis: insetX, marginX, paddingX, gapX, safeX and the Y variants
+* Size: minW, maxW, minH, maxH, size
+* Layout: stack, hstack, center, autoFit, truncate
+* Border: borderX, bwX, bsX, bcX, roundedTl and friends
+* Background: bgX, bgSize, bgColor and friends
+
+## Complete Properties List
 
 <details>
-<summary>Click to view all supported properties (300+)</summary>
+<summary>Click to view all supported properties (400+)</summary>
 
 ```javascript
 backgroundColor
@@ -519,36 +578,126 @@ insetBlockEnd
 insetInlineStart
 insetInlineEnd
 colorMix
+insetX
+insetY
+insetSafe
+marginX
+marginY
+paddingX
+paddingY
+gapX
+gapY
+scrollMx
+scrollMy
+scrollPx
+scrollPy
+safeX
+safeY
+minW
+maxW
+minH
+maxH
+size
+minSize
+maxSize
+objFit
+objPos
+center
+stack
+hstack
+absCenter
+truncate
+cols
+rows
+autoFit
+glass
+ring
+placeX
+placeY
+originX
+originY
+objectX
+objectY
+borderX
+borderY
+borderT
+borderB
+borderL
+borderR
+bwX
+bwY
+bwT
+bwB
+bwL
+bwR
+bsX
+bsY
+bsT
+bsB
+bsL
+bsR
+bcX
+bcY
+bcT
+bcB
+bcL
+bcR
+roundedT
+roundedB
+roundedL
+roundedR
+roundedTl
+roundedTr
+roundedBr
+roundedBl
+radiusTop
+radiusBottom
+radiusLeft
+radiusRight
+bgX
+bgY
+bgSizeX
+bgSizeY
+bgColor
+bgImage
+bgRepeat
+bgPos
+bgAttachment
+bgClip
+bgOrigin
+bgSize
 ```
 
 </details>
 
-Version Compatibility
+## Version Compatibility
 
-· FSCSS 1.1.20+ - Fully supported (recommended)
-· FSCSS 1.1.16+ - Supported
-· Earlier versions - Use legacy import syntax
+- FSCSS 1.2.5+ - Fully supported, including shorthand names (recommended)
+- FSCSS 1.1.20+ - Supported (standard properties only)
+- FSCSS 1.1.16+ - Supported
+- Earlier versions - Use legacy import syntax
 
-Benefits
+## Benefits
 
 1. Consistency: Write CSS properties like JavaScript variables
 2. Productivity: Less typing and fewer hyphens
 3. IDE Friendly: Better autocomplete support in editors
-4. Modern: Includes support for the latest CSS features
-5. Complete: Over 500 properties covered
+4. Modern: Includes support for the latest CSS features and 1.2.5 shorthands
+5. Complete: Over 400 properties covered
 
-Contributing
+## Contributing
 
 Feel free to submit issues or pull requests to add more properties or improve the library.
 
-License
+## License
 
 MIT
 
-Support
+## Support
 
 For issues or questions, please open an issue on the GitHub repository.
 
 ---
 
-Made with ❤️ for the FSCSS ecosystem 
+Made with ❤️ for the FSCSS ecosystem
+
