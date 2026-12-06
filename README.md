@@ -19,7 +19,7 @@ This library provides a simple and elegant way to write CSS in FSCSS using camel
 
 ### Basic Import (FSCSS 1.1.16+)
 
-```fscss
+```css
 // Import the camelCase converter
 @import((camelCase) from camelCase)
 
@@ -29,7 +29,7 @@ This library provides a simple and elegant way to write CSS in FSCSS using camel
 
 ### Legacy Import (older FSCSS versions)
 
-```fscss
+```css
 @import(exec(_init camelCase))
 ```
 
@@ -37,7 +37,7 @@ This library provides a simple and elegant way to write CSS in FSCSS using camel
 
 ### Basic Example
 
-```fscss
+```css
 @import((camelCase) from camelCase)
 
 body {
@@ -101,7 +101,7 @@ body {
 
 camelCase also works for the 1.2.5 shorthands. This library only renames the camelCase name to its hyphenated shorthand (`maxH` to `max-h`), and FSCSS 1.2.5 expands it to plain CSS at compile time.
 
-```fscss
+```css
 @import((camelCase) from camelCase)
 
 .card {
