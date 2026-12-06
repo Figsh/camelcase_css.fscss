@@ -467,7 +467,7 @@ inherit
 unset
 revert
 lineClamp
-olverflowScrolling
+overflowScrolling
 tapHighlightColor
 textSizeAdjust
 touchCallout
