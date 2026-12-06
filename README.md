@@ -26,7 +26,7 @@ This library provides a simple and elegant way to write CSS in FSCSS using camel
 @import((*) from camelCase)
 ```
 
-Legacy Import (fscss standard)
+Legacy Import (older fscss version)
 
 ```fscss
 @import(exec(_init camelCase))
@@ -61,7 +61,7 @@ body {
 
 Advanced Example with Modern CSS
 
-```fscss
+```css
 @import((camelCase) from camelCase)
 
 .card {
@@ -551,4 +551,4 @@ For issues or questions, please open an issue on the GitHub repository.
 
 ---
 
-Made with ❤️ for the FSCSS community
+Made with ❤️ for the FSCSS ecosystem 
